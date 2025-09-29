@@ -1,3 +1,3 @@
 Welcome to the administration-reseaux wiki!
 
-Here we have our system admin labs.
+Here we have a summary of our progress in our system admin pratical classes.
