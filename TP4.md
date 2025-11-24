@@ -30,7 +30,14 @@ We can see here that only the schema master DC can process updates to the schema
 
 ### Scenario : The domain controller that holds the Domain Naming Master role is turned off
 
-We will now turn off the domain controller that holds the Domain Naming Master role : 
+We will now turn off the domain controller that holds the Domain Naming Master role (turn off the DC): 
+When trying to add a new domain to the forest using Active Directory Domains and Trusts tool we get this error
+<img width="358" height="134" alt="image" src="https://github.com/user-attachments/assets/ca4862f3-948f-4183-af62-35fa6a50b0b2" />
+Since its DC that processes the changes to domain namaspace for the forest the AD will block it to prevent conflicts or duplicate domain names ,everything is halted until the role holder is online, and no changes took efect. 
+
+## RID Master
+### Scenario The domain controller that holds the role of RID Master is turned of
+
 
 
 
