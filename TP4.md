@@ -16,6 +16,10 @@ in the reverse lookup zone we cant see anything so we added the network id '10.2
 
 <img width="509" height="238" alt="image" src="https://github.com/user-attachments/assets/9d6b688f-2222-40ab-a192-19a6de0f2a83" />
 
+But after reinstalling the DC and choosing more coherent domain name like dom23 and computer names we finally got it , the client windows finally got accepted into the domain by logging into a user we had created on the dc 
+
+<img width="322" height="183" alt="image" src="https://github.com/user-attachments/assets/2f48b1ed-d3a4-40c7-a6cc-57018df22821" />
+
 
 # FSMO 
 ## Schema Master 
@@ -44,6 +48,10 @@ Since its DC that processes the changes to domain namaspace for the forest the A
 ### Scenario The domain controller that holds the role of RID Master is turned of
 
 We turn off the DC with the RID Master FSMO role , (we can use netdom query fsmo to identify it)
+
+<img width="411" height="169" alt="image" src="https://github.com/user-attachments/assets/88d4eae0-b07a-4d0e-a073-4532310e16ea" />
+
+
 We turn our client into a DC aswell and try to create new users in "Active Directory Users and Computers" (ADUC).
 We can add new users because there is a local pool of relative identifiers (RID) by default , 
 So if we keep adding users the local pool of RID s runs out and we cannout create anymore users and we will get the error 
@@ -56,7 +64,16 @@ Reasons it fails :
 ## PDC Emulator
 ### Scenario : The domain controller that holds the PDC Emulator role is turned off
 
+We will use the same command again netdom query fsmo to see which one to turn off, 
 
+<img width="411" height="169" alt="image" src="https://github.com/user-attachments/assets/5b0e3941-d43d-4c32-8242-beef3cdf8d68" />
 
+Once we turned it off we go on the client vm and try to acces ADUC but we get this error : 
 
+<img width="432" height="242" alt="image" src="https://github.com/user-attachments/assets/414515ba-f5aa-493a-ad8a-b48b6f23f7e6" />
 
+This is because we need to log into the user account from the domain . We proceed and conenct to a user we created on the DC named Benis and now have access to ADUC from it, but another issue encountered was the fact that when we shut down the DC then we cant access anything anymore and thats because the user we connected on for the second vm is not A DC aswell so we need to promote it
+
+<img width="801" height="607" alt="image" src="https://github.com/user-attachments/assets/f1fb6dfc-8aed-45c4-bcae-59e9e1c0bf46" />
+
+In the image here we are finishing setting up the DC on our second VM .
