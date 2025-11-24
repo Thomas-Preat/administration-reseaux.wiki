@@ -15,3 +15,23 @@ in the reverse lookup zone we cant see anything so we added the network id '10.2
 <img width="509" height="238" alt="image" src="https://github.com/user-attachments/assets/9d6b688f-2222-40ab-a192-19a6de0f2a83" />
 
 
+# FSMO 
+## Schema Master 
+### Scenario : The domain controller that holds the Schema Master role is turned off
+
+In order to see whats going on we have to shut down the DC that holds the Schema Master role , and try to add a new attribute to the Active Directory schema using ADSI EDIT .
+
+We then encounter this error when trying to do any changes to the AD schema using ADSI edit : 
+<img width="351" height="126" alt="image" src="https://github.com/user-attachments/assets/b89f83d8-7acf-4ef9-bb66-107d72a46be3" />
+
+We can see here that only the schema master DC can process updates to the schema in the entire forest , and since it is offline the AD block any attempt to change the schema to prevent conflicts or corruption , which means too that other DC will refuse schema modifications until the schema master is on again.
+
+## Domain Naming Master
+
+### Scenario : The domain controller that holds the Domain Naming Master role is turned off
+
+We will now turn off the domain controller that holds the Domain Naming Master role : 
+
+
+
+
