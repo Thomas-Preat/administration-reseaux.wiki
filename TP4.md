@@ -77,3 +77,26 @@ This is because we need to log into the user account from the domain . We procee
 <img width="801" height="607" alt="image" src="https://github.com/user-attachments/assets/f1fb6dfc-8aed-45c4-bcae-59e9e1c0bf46" />
 
 In the image here we are finishing setting up the DC on our second VM .
+
+# Display and Transfer FSMO Roles
+
+## FSMO Roles
+
+In an Active Directory forest, five FSMO roles are distributed among domain controllers. The schema master manages all schema changes, and there is only one per forest. The domain name operations master controls the addition and removal of domains, also limited to one per forest. The infrastructure master updates cross-domain references, with one per domain. The relative ID (RID) master manages RID pools, present once per domain. The PDC emulator acts as the primary domain controller for older systems and manages password inconsistencies, also one per domain.
+
+## Transfer Methods
+
+For normal transfer, use the MMC graphical tools when the former holder is accessible. For capture, use Ntdsutil.exe when the former holder is inaccessible.
+
+## View FSMO Roles
+
+To view the current location of the roles, run the command: netdom query fsmo
+
+## Transfer the Schema Controller Role
+
+Start by registering the DLL by running regsvr32 schmmgmt.dll. Then open MMC and add the “Active Directory Schema” component. Right-click on “Active Directory Schema” and select “Change Domain Controller.” Specify the new domain controller, then right-click on “Active Directory Schema” again and choose “Operations Master.” Click “Change” and confirm the operation.
+
+## Transfer the Domain Name Master Role
+
+Open “Active Directory Domains and Trusts.” Right-click and select “Connect to Domain Controller.” Choose the new domain controller, then right-click again and select “Operations Master.” Click “Change” and confirm the transfer. Transfer the RID, PDC, and Infrastructure Roles Open “Active Directory Users and Computers.” Right-click and choose “Connect to Domain Controller.” Select the new domain controller, then right-click, go to “All Tasks,” and select “Operations Master.” Choose the appropriate tab corresponding to the role to be transferred (RID, PDC, or Infrastructure), click “Modify,” and confirm the operation. Important Points: The transfer is a planned operation that requires both domain controllers to be available. Entering Ntdsutil is only necessary if the current holder fails. It is essential to always verify the success of the transfer using the netdom query fsmo command after the operation.
+
