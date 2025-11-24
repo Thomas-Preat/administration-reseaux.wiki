@@ -24,6 +24,7 @@ in the reverse lookup zone we cant see anything so we added the network id '10.2
 In order to see whats going on we have to shut down the DC that holds the Schema Master role , and try to add a new attribute to the Active Directory schema using ADSI EDIT .
 
 We then encounter this error when trying to do any changes to the AD schema using ADSI edit : 
+
 <img width="351" height="126" alt="image" src="https://github.com/user-attachments/assets/b89f83d8-7acf-4ef9-bb66-107d72a46be3" />
 
 We can see here that only the schema master DC can process updates to the schema in the entire forest , and since it is offline the AD block any attempt to change the schema to prevent conflicts or corruption , which means too that other DC will refuse schema modifications until the schema master is on again.
@@ -34,7 +35,9 @@ We can see here that only the schema master DC can process updates to the schema
 
 We will now turn off the domain controller that holds the Domain Naming Master role (turn off the DC): 
 When trying to add a new domain to the forest using Active Directory Domains and Trusts tool we get this error
+
 <img width="358" height="134" alt="image" src="https://github.com/user-attachments/assets/ca4862f3-948f-4183-af62-35fa6a50b0b2" />
+
 Since its DC that processes the changes to domain namaspace for the forest the AD will block it to prevent conflicts or duplicate domain names ,everything is halted until the role holder is online, and no changes took efect. 
 
 ## RID Master
