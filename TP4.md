@@ -38,6 +38,19 @@ Since its DC that processes the changes to domain namaspace for the forest the A
 ## RID Master
 ### Scenario The domain controller that holds the role of RID Master is turned of
 
+We turn off the DC with the RID Master FSMO role , (we can use netdom query fsmo to identify it)
+We turn our client into a DC aswell and try to create new users in "Active Directory Users and Computers" (ADUC).
+We can add new users because there is a local pool of relative identifiers (RID) by default , 
+So if we keep adding users the local pool of RID s runs out and we cannout create anymore users and we will get the error 
+"Windows cannot create the object because the directory service was unable to allocate a relative identifier "
+Reasons it fails : 
+-Each user/group in AD needs a unique SID (security identifier)
+-the last portion of that SID is the RID which is allocated by the RID Master FSMO that manages the pool
+-Each DC gets a portion of RIDS but when it runs out it asks for more from the RID Master (so if its turned off no more RIDS to give) and means that DC cant get a new pool of RIDs and new creations will fail .
+
+## PDC Emulator
+### Scenario : The domain controller that holds the PDC Emulator role is turned off
+
 
 
 
