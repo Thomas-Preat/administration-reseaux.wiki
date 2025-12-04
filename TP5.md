@@ -48,5 +48,16 @@ Just paste in this command in order to download (clone) the LibreNMS reposiory i
 "cd /opt
 git clone https://github.com/librenms/librenms.git"
 
+<img width="747" height="209" alt="image" src="https://github.com/user-attachments/assets/26df6249-a267-4dbe-b604-b7aa8244ff6f" />
+
+### 2.5 Permission Configuration
+
+In order to ensure that LibreNMS works with no issues we need to allow access for it.
+Just paste this command lines to make that work : 
+"chown -R librenms:librenms /opt/librenms
+ chmod 771 /opt/librenms
+ setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
+ setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/ " 
+
 
 
