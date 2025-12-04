@@ -65,5 +65,8 @@ Just paste this command lines to make that work :
 * setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
 * setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/ 
 
-
+### 2.7 Configuration : 
+1. Dependicies PHP 
+> * su - librenms 
+> * ./scripts/composer_wrapper.php install --no-dev
 
