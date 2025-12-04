@@ -1,0 +1,52 @@
+# Network Administration – Lab 5
+## Contributors
+* Sabaceag Denis
+* Thomas Preat
+* Thomas Gibroux
+
+## Prerequisite 
+
+* a functional Proxmox infrastructure
+* a cluster of two Proxmox hosts that can communicate with internet connection (For this step check tp4)
+
+## First Step 
+
+First step is to install on a VM a new debian install , on which we will install LibreNMS and its requirements which there is quite a few of .
+We proceed on the debian site and we proceed to find a version that suits us .
+And We upload it here : 
+
+<img width="966" height="410" alt="image" src="https://github.com/user-attachments/assets/c38fb1e8-4886-4d8c-acaa-d5a4632f7529" />
+
+We then create a VM with this ISO (for reference you can check TP1 for the debian install for those steps).
+
+<img width="1014" height="354" alt="image" src="https://github.com/user-attachments/assets/bb47f64d-ad42-45f9-b6af-d903e2987cb7" />
+
+## Second Step : Configuration of the LibreNMS server
+
+### 2.1 Updates Check
+
+We will check that we are up to date with the command "apt update"
+<img width="1027" height="220" alt="image" src="https://github.com/user-attachments/assets/8dcfcf4b-e2da-40ad-82f8-74b5c10ec557" />
+We encounter this error and in order to fix it we need to enter the sudo mode, but in order to have that we need to install it with su- , and then once installed we launch "sudo apt update "
+<img width="902" height="197" alt="image" src="https://github.com/user-attachments/assets/54a230bd-8466-4f3d-9160-d6b57a29e74c" />
+Now all packages are up to date so we can continue .
+
+### 2.2 Installing all the proper packages required for LibreNms
+
+In oder to not waste time we install everything at once with this order just copy paste this in the terminal ! 
+"apt install apt-transport-https lsb-release ca-certificates wget acl curl fping git graphviz imagemagick mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd php-gmp php-mbstring php-mysql php-snmp php-xml php-zip python3-dotenv python3-pymysql python3-redis python3-setuptools python3-systemd python3-pip rrdtool snmp snmpd unzip whois'
+
+### 2.3 New LibreNMS User setup 
+
+We need a user dedicated for LibreNMS , it is created with the following command : 'useradd librenms -d /opt/librenms -M -r -s "$(which bash)"' 
+
+<img width="689" height="43" alt="image" src="https://github.com/user-attachments/assets/e7116726-5d8d-4c5f-a3dc-1d49f66101c1" />
+
+### 2.4 Download LibreNMS
+
+Just paste in this command in order to download (clone) the LibreNMS reposiory into our /opt.
+"cd /opt
+git clone https://github.com/librenms/librenms.git"
+
+
+
