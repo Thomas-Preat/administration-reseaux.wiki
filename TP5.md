@@ -54,6 +54,7 @@ git clone https://github.com/librenms/librenms.git"
 
 In order to ensure that LibreNMS works with no issues we need to allow access for it.
 Just paste this command lines to make that work : 
+
 "chown -R librenms:librenms /opt/librenms
  chmod 771 /opt/librenms
  setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
