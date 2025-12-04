@@ -27,7 +27,10 @@ We then create a VM with this ISO (for reference you can check TP1 for the debia
 
 We will check that we are up to date with the command "apt update"
 <img width="1027" height="220" alt="image" src="https://github.com/user-attachments/assets/8dcfcf4b-e2da-40ad-82f8-74b5c10ec557" />
-We encounter this error and in order to fix it we need to enter the sudo mode, but in order to have that we need to install it with su- , and then once installed we launch "sudo apt update "
+We encounter this error and in order to fix it we need to enter the sudo mode, but in order to have that we need to install it with su- , and then once installed we launch : 
+
+* sudo apt update 
+
 <img width="902" height="197" alt="image" src="https://github.com/user-attachments/assets/54a230bd-8466-4f3d-9160-d6b57a29e74c" />
 Now all packages are up to date so we can continue .
 
@@ -38,15 +41,17 @@ In oder to not waste time we install everything at once with this order just cop
 
 ### 2.3 New LibreNMS User setup 
 
-We need a user dedicated for LibreNMS , it is created with the following command : 'useradd librenms -d /opt/librenms -M -r -s "$(which bash)"' 
+We need a user dedicated for LibreNMS , it is created with the following command : 
+
+* useradd librenms -d /opt/librenms -M -r -s "$(which bash)"
 
 <img width="689" height="43" alt="image" src="https://github.com/user-attachments/assets/e7116726-5d8d-4c5f-a3dc-1d49f66101c1" />
 
 ### 2.4 Download LibreNMS
 
 Just paste in this command in order to download (clone) the LibreNMS reposiory into our /opt.
-"cd /opt
-git clone https://github.com/librenms/librenms.git"
+* cd /opt
+* git clone https://github.com/librenms/librenms.git
 
 <img width="747" height="209" alt="image" src="https://github.com/user-attachments/assets/26df6249-a267-4dbe-b604-b7aa8244ff6f" />
 
@@ -55,10 +60,10 @@ git clone https://github.com/librenms/librenms.git"
 In order to ensure that LibreNMS works with no issues we need to allow access for it.
 Just paste this command lines to make that work : 
 
-"chown -R librenms:librenms /opt/librenms
- chmod 771 /opt/librenms
- setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
- setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/ " 
+* chown -R librenms:librenms /opt/librenms
+* chmod 771 /opt/librenms
+* setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
+* setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/ 
 
 
 
