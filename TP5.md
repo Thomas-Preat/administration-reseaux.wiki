@@ -106,8 +106,8 @@ FLUSH PRIVILEGES;
 
 We now need to configure PHP-FPM in order to use it for LibreNMS , first we will make a copy of the file where the config of librenms is and add a couple of lines like below : 
 
-* cp /etc/php/8.2/fpm/pool.d/www.conf /etc/php/8.2/fpm/pool.d/librenms.conf
-* nano /etc/php/8.2/fpm/pool.d/librenms.conf
+* cp /etc/php/8.4/fpm/pool.d/www.conf /etc/php/8.4/fpm/pool.d/librenms.conf
+* nano /etc/php/8.4/fpm/pool.d/librenms.conf
 
 
 Once open now we replace the "www" with librenms and add theses lines : 
