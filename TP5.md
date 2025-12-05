@@ -116,6 +116,10 @@ Once open now we replace the "www" with librenms and add theses lines :
 * group = librenms
 * listen = /run/php-fpm-librenms.sock
 
+<img width="716" height="498" alt="image" src="https://github.com/user-attachments/assets/37e90c68-8a44-4e30-a0b5-0aa9bba992e1" />
+
+<img width="342" height="64" alt="image" src="https://github.com/user-attachments/assets/b35a9c0f-7f8c-4f0d-8d15-d5444272abda" />
+
 #### 4. Configuration of Nginx
 
 We need this in order to use the user interface of Librenms so we will create a Virtual Host in a new folder by pasting these lignes below and add the configuration onto the file : 
@@ -146,10 +150,20 @@ Add this to the file :
 }
 '''
 
+<img width="962" height="415" alt="image" src="https://github.com/user-attachments/assets/534caa34-a7af-42ef-9dd7-c1b13ecfd175" />
+
 Important ! We need to delete the default file if we want the one we did to be used : 
+
 * rm /etc/nginx/sites-enabled/default
 
+<img width="426" height="117" alt="image" src="https://github.com/user-attachments/assets/93979afe-65f7-4f58-8f2f-b40471cc1ba0" />
 
+#### 5.LNMS commands 
 
+We wanted to install the lnms commands to facilitate the use of Librenms with theses 2 lines of code : 
+
+* ln -s /opt/librenms/lnms /usr/bin/lnms
+
+* cp /opt/librenms/misc/lnms-completion.bash /etc/bash_completion.d/
 
 
