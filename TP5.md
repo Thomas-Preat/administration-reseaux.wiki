@@ -168,5 +168,26 @@ We wanted to install the lnms commands to facilitate the use of Librenms with th
 
 #### 6.Configuration of SNMPD 
 
+In order to configure we will first need to access the snmp configuration file with the commands below : 
 * cp /opt/librenms/snmpd.conf.example /etc/snmp/snmpd.conf
 * nano /etc/snmp/snmpd.conf
+
+And we need to change the RANDOMSTRINGGOESHERE into "monitoring" : 
+
+<img width="621" height="49" alt="image" src="https://github.com/user-attachments/assets/7bb121e5-c6bf-420b-9e54-50909ae4dbcf" />
+
+and here it is changed just like this : 
+
+<img width="420" height="44" alt="image" src="https://github.com/user-attachments/assets/80a1880d-b0b3-40e3-b806-097c3349c43f" />
+
+We will then add this 
+
+* curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agent/master/snmp/distro
+
+* chmod +x /usr/bin/distro
+
+And then restart the snmpd with "systemctl enable snmpd" and "systemctl restart snmpd" .
+
+
+
+
