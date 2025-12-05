@@ -166,4 +166,7 @@ We wanted to install the lnms commands to facilitate the use of Librenms with th
 
 * cp /opt/librenms/misc/lnms-completion.bash /etc/bash_completion.d/
 
+#### 6.Configuration of SNMPD 
 
+* cp /opt/librenms/snmpd.conf.example /etc/snmp/snmpd.conf
+* nano /etc/snmp/snmpd.conf
