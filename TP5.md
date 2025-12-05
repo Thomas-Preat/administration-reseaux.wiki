@@ -65,13 +65,35 @@ Just paste this command lines to make that work :
 * setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
 * setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/ 
 
-### 2.7 Configuration : 
+### 2.6 Configuration : 
 1. Dependicies PHP : 
 
  * su - librenms 
  * ./scripts/composer_wrapper.php install --no-dev
 
+<img width="687" height="256" alt="image" src="https://github.com/user-attachments/assets/82071760-0793-429c-9091-53ab63a87a5b" />
+
+
 2. MariaDB Configuration
 
-We will now proceed with the configuration of mariaDB so we could use the LibreNMS functions and in order to do that we need to modify the configuration files
+1. We will now proceed with the configuration of mariaDB so we could use the LibreNMS functions and in order to do that we need to modify the configuration files
+
+* nano /etc/mysql/mariadb.conf.d/50-server.cnf
+
+2. Then we have to add these lines under "[mysqld]" : 
+
+* innodb_file_per_table=1
+* lower_case_table_names=0
+3. Then we have to relaunch MariaDB in order to apply these settings so just paste these lines : 
+* systemctl enable mariadb
+* systemctl restart mariadb
+
+4.Create a database using MariaDB for our LibreNMS using this command , then adding the SQL lignes below :  
+
+* mysql -u root
+* CREATE DATABASE librenms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
+FLUSH PRIVILEGES;
+
 
