@@ -66,7 +66,7 @@ Just paste this command lines to make that work :
 * setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/ 
 
 ### 2.6 Configuration : 
-1. Dependicies PHP : 
+#### 1. Dependicies PHP : 
 
  * su - librenms 
  * ./scripts/composer_wrapper.php install --no-dev
@@ -74,7 +74,7 @@ Just paste this command lines to make that work :
 <img width="687" height="256" alt="image" src="https://github.com/user-attachments/assets/82071760-0793-429c-9091-53ab63a87a5b" />
 
 
-2. MariaDB Configuration
+#### 2. MariaDB Configuration
 
 1. We will now proceed with the configuration of mariaDB so we could use the LibreNMS functions and in order to do that we need to modify the configuration files
 
