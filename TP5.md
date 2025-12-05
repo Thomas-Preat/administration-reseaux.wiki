@@ -84,6 +84,10 @@ Just paste this command lines to make that work :
 
 * innodb_file_per_table=1
 * lower_case_table_names=0
+
+<img width="246" height="64" alt="image" src="https://github.com/user-attachments/assets/c1aa418b-7f99-437f-ae6b-986774c1ab5e" />
+
+
 3. Then we have to relaunch MariaDB in order to apply these settings so just paste these lines : 
 * systemctl enable mariadb
 * systemctl restart mariadb
@@ -95,5 +99,57 @@ Just paste this command lines to make that work :
 CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
 FLUSH PRIVILEGES;
+
+<img width="960" height="399" alt="image" src="https://github.com/user-attachments/assets/1e0f540f-3fcc-49db-8a76-f2316421b864" />
+
+#### 3. Configuration of PHP-FPM
+
+We now need to configure PHP-FPM in order to use it for LibreNMS , first we will make a copy of the file where the config of librenms is and add a couple of lines like below : 
+
+* cp /etc/php/8.2/fpm/pool.d/www.conf /etc/php/8.2/fpm/pool.d/librenms.conf
+* nano /etc/php/8.2/fpm/pool.d/librenms.conf
+
+
+Once open now we replace the "www" with librenms and add theses lines : 
+
+* user = librenms
+* group = librenms
+* listen = /run/php-fpm-librenms.sock
+
+#### 4. Configuration of Nginx
+
+We need this in order to use the user interface of Librenms so we will create a Virtual Host in a new folder by pasting these lignes below and add the configuration onto the file : 
+* nano /etc/nginx/sites-enabled/librenms.vhost
+
+Add this to the file : 
+
+'''server {
+ listen      80;
+ server_name librenms.example.com;
+ root        /opt/librenms/html;
+ index       index.php;
+
+ charset utf-8;
+ gzip on;
+ gzip_types text/css application/javascript text/javascript application/x-javascript image/svg+xml text/plain text/xsd text/xsl text/xml image/x-icon;
+ location / {
+  try_files $uri $uri/ /index.php?$query_string;
+ }
+ location ~ [^/]\.php(/|$) {
+  fastcgi_pass unix:/run/php-fpm-librenms.sock;
+  fastcgi_split_path_info ^(.+\.php)(/.+)$;
+  include fastcgi.conf;
+ }
+ location ~ /\.(?!well-known).* {
+  deny all;
+ }
+}
+'''
+
+Important ! We need to delete the default file if we want the one we did to be used : 
+* rm /etc/nginx/sites-enabled/default
+
+
+
 
 
