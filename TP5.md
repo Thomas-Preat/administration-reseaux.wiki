@@ -184,6 +184,9 @@ We will then add this
 
 * curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agent/master/snmp/distro
 
+<img width="706" height="91" alt="image" src="https://github.com/user-attachments/assets/3434538b-162b-4029-b5e3-83d23d9274f0" />
+
+
 * chmod +x /usr/bin/distro
 
 And then restart the snmpd with "systemctl enable snmpd" and "systemctl restart snmpd" .
