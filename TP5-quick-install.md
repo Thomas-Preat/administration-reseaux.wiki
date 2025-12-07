@@ -1,0 +1,1 @@
+https://green.cloud/docs/greencloud-documents/linux-operating-systems/how-to-install-librenms-on-debian-12-nginx-ezd_plus-php-fpm-ezd_plus-mariadb/
