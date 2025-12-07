@@ -15,3 +15,22 @@ error
 See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
 
 systemctl status nginx --no-pager
+
+× nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Sun 2025-12-07 20:24:57 CET; 2min 29s ago
+   Duration: 1h 14min 25.632s
+ Invocation: 3ed87b376f8b4e2db110cf3ab18fc765
+       Docs: man:nginx(8)
+    Process: 4435 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=1/FAILURE)
+   Mem peak: 1.8M
+        CPU: 23ms
+
+Dec 07 20:24:57 debian systemd[1]: Starting nginx.service - A high performance web server and a revers…rver...
+Dec 07 20:24:57 debian nginx[4435]: 2025/12/07 20:24:57 [emerg] 4435#4435: directive "gzip_types" is n…host:10
+Dec 07 20:24:57 debian nginx[4435]: nginx: configuration file /etc/nginx/nginx.conf test failed
+Dec 07 20:24:57 debian systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+Dec 07 20:24:57 debian systemd[1]: nginx.service: Failed with result 'exit-code'.
+Dec 07 20:24:57 debian systemd[1]: Failed to start nginx.service - A high performance web server and a…server.
+Hint: Some lines were ellipsized, use -l to show in full.
+
