@@ -35,3 +35,24 @@ Dec 07 20:24:57 debian systemd[1]: Failed to start nginx.service - A high perfor
 Hint: Some lines were ellipsized, use -l to show in full.
 
 nano /etc/nginx/sites-enabled/librenms.vhost
+
+erver {
+ listen      80;
+ server_name 10.23.0.62;
+ root        /opt/librenms/html;
+ index       index.php;
+
+ charset utf-8;
+ gzip on;
+ gzip_types text/css application/javascript text/javascript application/x-javas>
+ location / {
+  try_files $uri $uri/ /index.php?$query_string;
+ }
+ location ~ [^/]\.php(/|$) {
+  fastcgi_pass unix:/run/php-fpm-librenms.sock;
+  fastcgi_split_path_info ^(.+\.php)(/.+)$;
+  include fastcgi.conf;
+ }
+ location ~ /\.(?!well-known).* {
+  deny all;
+ }
