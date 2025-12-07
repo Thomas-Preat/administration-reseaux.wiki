@@ -77,3 +77,4 @@ ss -tlnp | grep ':80'
 
 ip a
 
+snmpwalk -v 2c -c librenms 10.23.0.63 sysName
