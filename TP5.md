@@ -102,6 +102,10 @@ FLUSH PRIVILEGES;
 
 <img width="960" height="399" alt="image" src="https://github.com/user-attachments/assets/1e0f540f-3fcc-49db-8a76-f2316421b864" />
 
+In the image below we can confirm that there is a db named librenms !
+
+<img width="624" height="342" alt="image" src="https://github.com/user-attachments/assets/80e52c4c-1c1d-481b-9e97-992663a3d3e6" />
+
 #### 3. Configuration of PHP-FPM
 
 We now need to configure PHP-FPM in order to use it for LibreNMS , first we will make a copy of the file where the config of librenms is and add a couple of lines like below : 
@@ -129,7 +133,7 @@ Add this to the file :
 
 '''server {
  listen      80;
- server_name 10.23.0.62;
+ server_name librenms.example.com;
  root        /opt/librenms/html;
  index       index.php;
 
