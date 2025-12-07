@@ -3,3 +3,9 @@ sed -i 's|^;*date.timezone =.*|date.timezone = Etc/Paris|' /etc/php/8.4/fpm/php.
 sed -i 's|^;*date.timezone =.*|date.timezone = Europe/Paris|' /etc/php/8.4/cli/php.ini 
 timedatectl set-timezone Europe/Paris
 systemctl restart php8.4-fpm
+fastcgi_pass unix:/run/php-fpm-librenms.sock;
+nano /etc/php/8.4/fpm/pool.d/librenms.conf
+php-fpm8.4 -t
+systemctl restart php8.4-fpm
+systemctl restart nginx
+ls -l /run/php-fpm-librenms.sock
