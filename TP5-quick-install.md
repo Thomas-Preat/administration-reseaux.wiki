@@ -34,3 +34,4 @@ Dec 07 20:24:57 debian systemd[1]: nginx.service: Failed with result 'exit-code'
 Dec 07 20:24:57 debian systemd[1]: Failed to start nginx.service - A high performance web server and a…server.
 Hint: Some lines were ellipsized, use -l to show in full.
 
+nano /etc/nginx/sites-enabled/librenms.vhost
