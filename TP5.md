@@ -196,5 +196,17 @@ We will then add this
 And then restart the snmpd with "systemctl enable snmpd" and "systemctl restart snmpd" .
 
 
+# LibreNMS terminal Third STEP 
 
+We connect to the terminal by using the ip we gave nginx as the server name , in our case 10.23.0.62 and put it in the browser in a different vm that we have on the same vlan , in our case I created one quick one named 'test'. 
+
+<img width="1108" height="594" alt="image" src="https://github.com/user-attachments/assets/7cf03853-67f1-43a5-aa58-3a2a7982905a" />
+
+Here you can see we did all corectly for the PHP setup and we will continue with the settings for the DB
+
+## Database Credentials 
+
+<img width="667" height="529" alt="image" src="https://github.com/user-attachments/assets/39e2d887-d18b-4a5b-8c74-d83a7a46489b" />
+
+In the picture you can see that we need to put host/port and user and passwd for the connection to it .
 
