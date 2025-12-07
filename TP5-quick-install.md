@@ -13,3 +13,5 @@ ls -l /run/php-fpm-librenms.sock
 error 
 
 See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
+
+systemctl status nginx --no-pager
