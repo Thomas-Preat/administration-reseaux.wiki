@@ -71,6 +71,8 @@ server {
 }
 
 systemctl status nginx --no-pager
+
 ss -tlnp | grep ':80'
+
 ip a
 
