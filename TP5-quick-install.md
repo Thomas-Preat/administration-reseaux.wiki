@@ -16,6 +16,7 @@ See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for det
 
 systemctl status nginx --no-pager
 
+snmpwalk -v 2c -c librenms 10.23.0.63 sysName
 × nginx.service - A high performance web server and a reverse proxy server
      Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
      Active: failed (Result: exit-code) since Sun 2025-12-07 20:24:57 CET; 2min 29s ago
