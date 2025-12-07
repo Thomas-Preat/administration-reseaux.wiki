@@ -129,7 +129,7 @@ Add this to the file :
 
 '''server {
  listen      80;
- server_name librenms.example.com;
+ server_name 10.23.0.62;
  root        /opt/librenms/html;
  index       index.php;
 
