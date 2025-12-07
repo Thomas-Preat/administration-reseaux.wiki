@@ -210,3 +210,54 @@ Here you can see we did all corectly for the PHP setup and we will continue with
 
 In the picture you can see that we need to put host/port and user and passwd for the connection to it .
 
+After that you click check credentials and you get the screen below : 
+
+<img width="656" height="501" alt="image" src="https://github.com/user-attachments/assets/67f8777d-477d-479c-a02b-a72a067785d2" />
+
+and then Build database !
+
+Just choose a good password for your admin user and now just complete the install like here :
+
+<img width="703" height="569" alt="image" src="https://github.com/user-attachments/assets/53eb27ab-1aeb-4301-8a5c-63ac72d54268" />
+
+and then connect to it : 
+
+<img width="524" height="344" alt="image" src="https://github.com/user-attachments/assets/9968e7d9-b8b4-4c25-a425-52a1c2509223" />
+
+## Adding the Devices 
+
+So now that we have installed and connected to LibreNMS and hosted the access server succesfully we need to add devices so we can monitor them from the LibreNMS interface .
+
+We can see here we have no devices : 
+
+<img width="241" height="252" alt="image" src="https://github.com/user-attachments/assets/ee019768-dacf-4e5f-ac38-3bc3934dd110" />
+
+First before adding it from libreNMS , we are going to make sure to have 2 ready devices for this and up to date with snmp installed .
+For this we will use the test vm and the bomb vm (the second one we created for this)
+
+We do an 'apt update' and make sure all its up to date , then we do an 'apt install snmp' : 
+
+<img width="652" height="408" alt="image" src="https://github.com/user-attachments/assets/54504d38-0f70-4b1e-a239-c98b9393fd95" />
+
+then we go to configure the snmpd file with this "nano /etc/snmp/snmpd.conf" and add the following lines : 
+
+-rocommunity ip-address , Here we need to give the right ip of the LibreNMS VM main, there is rocommunity6 but thats for ipv6 and we dont have to care for that one
+
+<img width="470" height="61" alt="image" src="https://github.com/user-attachments/assets/56115609-31e3-4508-a4b0-db3383fdbc31" />
+
+
+-"agentAddress udp:161" , 161 because that is the standard port SNMP "front door"
+
+<img width="271" height="33" alt="image" src="https://github.com/user-attachments/assets/2f86cab9-3887-4259-ab20-09230d87b8e8" />
+
+-sysLocation  Proxmox Name
+
+-sysContact   YourName <you@example.com> , with this we can see on LibreNMS who it is and identify it
+
+<img width="413" height="64" alt="image" src="https://github.com/user-attachments/assets/8c7da6db-9c61-47f8-be7a-f260cf362cf7" />
+
+We do a little restart and status to check how we are doing : 
+
+<img width="668" height="251" alt="image" src="https://github.com/user-attachments/assets/af41b942-9d24-44d0-8bb2-08d1f6125dd7" />
+
+we can obersve its active so we pass back on LibreNMS now! 
