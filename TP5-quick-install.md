@@ -84,3 +84,6 @@ snmpwalk -v 2c -c librenms 10.23.0.63 1.3.6.1.2.1.1.5
 systemctl status snmpd --no-pager
 ss -ulnp | grep 161
 cat /etc/snmp/snmpd.conf
+
+bomb = 10.23.0.50
+test = 10.23.0.63
