@@ -280,4 +280,37 @@ Here we can see and monitor them with no issues !
 ## Needed functions 
 !! You need to pay attention to the up/down time which means that 'never polled' so it requires some extra functions installed:
 
+we just simply run this commands : 
 
+cd /opt/librenms
+
+cp dist/librenms.cron /etc/cron.d/librenms
+
+cp dist/librenms-scheduler.service dist/librenms-scheduler.timer /etc/systemd/system/
+
+systemctl daemon-reload
+
+systemctl enable librenms-scheduler.timer
+
+systemctl start librenms-scheduler.timer
+
+and then we force one pull with :
+
+sudo -u librenms php artisan schedule:run
+
+sudo -u librenms ./poller.php -h all
+
+And we can see the results right in the picture below : 
+
+<img width="1111" height="176" alt="image" src="https://github.com/user-attachments/assets/4f4225c3-c7d0-4253-a368-bdf019c806d2" />
+
+## Putting the actual Promox as devices ! 
+
+We just follow the simple installations steps for a normal device on the console of the hypervisors , and then we check with snmpwalk to see that it gets a connection ! 
+
+And just add its IP here : 
+<img width="545" height="490" alt="image" src="https://github.com/user-attachments/assets/24c6cb8e-d0e7-442e-af74-ee0566fd246d" />
+
+<img width="1116" height="400" alt="image" src="https://github.com/user-attachments/assets/f550a0c3-dbbc-4def-b8af-959aca681f60" />
+
+here we can see the state on the left is yellow , which is a wwarning , probably because eveything was restarted recently (<24)
