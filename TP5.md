@@ -261,3 +261,20 @@ We do a little restart and status to check how we are doing :
 <img width="668" height="251" alt="image" src="https://github.com/user-attachments/assets/af41b942-9d24-44d0-8bb2-08d1f6125dd7" />
 
 we can obersve its active so we pass back on LibreNMS now! 
+
+<img width="564" height="54" alt="image" src="https://github.com/user-attachments/assets/96f9f951-ff40-4d21-b8c2-a26c30d8f286" />
+
+Here in the picture we can see if we do the command "snmpwalk -v 2c -c librenms ip 1.3.6.1.2.1.1.5" that actually gives the names of our 2 vms so it means the snmp works on all 3 vms and the port 161 is open and good !
+
+Now we add them using the button Add Devices from the interface of LibreNMS : 
+
+<img width="542" height="448" alt="image" src="https://github.com/user-attachments/assets/989d4f6f-e0f4-4ac8-9537-a18af0cdf4f2" />
+
+And now we can see our devices here !
+
+<img width="1109" height="410" alt="image" src="https://github.com/user-attachments/assets/174f86b2-e9be-47ae-952a-0d3ac439d340" />
+
+Here we can see and monitor them with no issues ! 
+
+<img width="1106" height="430" alt="image" src="https://github.com/user-attachments/assets/43cea26f-f510-4f27-9316-acb3047c9140" />
+
