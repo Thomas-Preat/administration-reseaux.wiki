@@ -309,6 +309,7 @@ And we can see the results right in the picture below :
 We just follow the simple installations steps for a normal device on the console of the hypervisors , and then we check with snmpwalk to see that it gets a connection ! 
 
 And just add its IP here : 
+
 <img width="545" height="490" alt="image" src="https://github.com/user-attachments/assets/24c6cb8e-d0e7-442e-af74-ee0566fd246d" />
 
 <img width="1116" height="400" alt="image" src="https://github.com/user-attachments/assets/f550a0c3-dbbc-4def-b8af-959aca681f60" />
