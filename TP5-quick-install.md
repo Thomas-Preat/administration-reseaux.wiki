@@ -87,3 +87,23 @@ cat /etc/snmp/snmpd.conf
 
 bomb = 10.23.0.50
 test = 10.23.0.63
+
+cd /opt/librenms
+
+cp dist/librenms.cron /etc/cron.d/librenms
+
+cp dist/librenms-scheduler.service dist/librenms-scheduler.timer /etc/systemd/system/
+
+systemctl daemon-reload
+
+systemctl enable librenms-scheduler.timer
+
+systemctl start librenms-scheduler.timer
+
+sudo -u librenms php artisan schedule:run
+
+sudo -u librenms ./poller.php -h all
+
+
+
+
