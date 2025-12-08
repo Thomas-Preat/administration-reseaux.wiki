@@ -277,4 +277,7 @@ And now we can see our devices here !
 Here we can see and monitor them with no issues ! 
 
 <img width="1106" height="430" alt="image" src="https://github.com/user-attachments/assets/43cea26f-f510-4f27-9316-acb3047c9140" />
+## Needed functions 
+!! You need to pay attention to the up/down time which means that 'never polled' so it requires some extra functions installed:
+
 
